@@ -1,75 +1,45 @@
-# React + TypeScript + Vite
+# 📊 CRM App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A customer relationship management (CRM) web app built with **React and TypeScript**. Manage contacts, track deals through the sales pipeline and log every call, email and meeting — with an analytics dashboard on top.
 
-Currently, two official plugins are available:
+🔗 **Live demo:** https://alaa17gh.github.io/CRM-APP/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- 📈 **Dashboard** with key numbers and a bar chart (Recharts)
+- 👥 **Contacts**: add, edit, delete, search and filter by status (lead, customer, inactive), plus a detail page for each contact
+- 💼 **Deals**: track value and stage — prospecting → proposal → negotiation → closed won / lost — with search and stage filters
+- 📝 **Activities**: log calls, emails, meetings and notes linked to contacts
+- 💾 Data saved in the browser (localStorage) through a custom `useLocalStorage` hook
+- 🧭 Multi-page routing with a 404 page
 
-## React Compiler
+## Tech stack
+| | |
+|---|---|
+| UI | React, TypeScript |
+| Charts | Recharts |
+| Routing | React Router |
+| State | React Context API + custom hooks |
+| Icons | React Icons |
+| Build | Vite, deployed to GitHub Pages |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Project structure
+```
+src/
+├── components/   # Layout, Navbar
+├── context/      # CRMContext (global state)
+├── data/         # Mock data
+├── hooks/        # useLocalStorage
+├── pages/        # Dashboard, Contacts, Deals, Activities (+ add / edit / detail pages)
+└── types/        # Contact, Deal, Activity interfaces
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Run locally
+```bash
+git clone https://github.com/alaa17gh/CRM-APP.git
+cd CRM-APP
+npm install
+npm run dev
 ```
+
+---
+Built by [Alaa Aljanaby](https://alaa17gh.github.io/Alaa-Portfolio) · [LinkedIn](https://www.linkedin.com/in/alaa-aljanaby)
